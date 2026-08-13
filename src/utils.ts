@@ -2,7 +2,7 @@ import {context} from "@actions/github";
 import {Octokit} from "@octokit/action";
 
 export async function getChangedFiles(octokit: Octokit) {
-    if (context.eventName === undefined) {
+    if (context.eventName === undefined || context.eventName === 'workflow_run') {
         return ['.'];
     }
     const {base, head} = getShas();
